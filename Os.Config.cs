@@ -23,10 +23,14 @@ namespace OsLib
 		}
 		public static dynamic Config => runtime.Config;
 		/// <summary>Explicit live provider, falling back to the first preference.</summary>
-		public static string LiveCloud => CloudRoles.Live(runtime.Config);
+		public static string LiveDataCloud => CloudRoles.LiveData(runtime.Config);
+		public static string LiveCloud => LiveDataCloud;
 		/// <summary>Optional test provider; null means no role was configured.</summary>
 #nullable enable
-		public static string? TestCloud => CloudRoles.Test(runtime.Config);
+		public static string? TestDataCloud => CloudRoles.TestData(runtime.Config);
+		public static string? TestCloud => TestDataCloud;
+		public static string? LiveMediaCloud => CloudRoles.LiveMedia(runtime.Config);
+		public static string? TestMediaCloud => CloudRoles.TestMedia(runtime.Config);
 #nullable restore
 		/// <summary>Resolve a configured provider root, with a diagnostic for missing keys.</summary>
 		public static RaiPath CloudRoot(string provider) => new RaiPath(CloudRoles.Root(runtime.Config, provider));
@@ -109,7 +113,7 @@ namespace OsLib
 				string localBackupDirText,
 				IReadOnlyList<string> cloudRoots)
 			{
-				Config = config;
+				Config = CloudRoles.WithLiveDataAlias(config);
 				IsConfigLoaded = isConfigLoaded;
 				ConfigFileFullName = configFileFullName;
 				UserHomeDirText = userHomeDirText;

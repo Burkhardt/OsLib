@@ -11,7 +11,7 @@ public sealed class ConfiguredCloudPathsTests
 			Assert.Skip("Cloud path tests require the real RAIkeep configuration.");
 		var config = Assert.IsType<JObject>((object)Os.Config);
 
-		var provider = (string?)config["TestCloud"];
+		var provider = Os.TestDataCloud;
 		if (string.IsNullOrWhiteSpace(provider) || config["Cloud"]?[provider]?.Type != JTokenType.String)
 			Assert.Skip("Cloud path tests require a configured TestCloud.");
 

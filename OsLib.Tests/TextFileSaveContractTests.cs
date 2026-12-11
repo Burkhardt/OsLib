@@ -17,46 +17,12 @@ namespace OsLib.Tests;
 /// </summary>
 internal static class ConfiguredCloud
 {
-	private static readonly string[] FallbackOrder = { "OneDrive", "Dropbox", "GoogleDrive", "ICloudDrive" };
-
-	private static IEnumerable<string> ProviderOrder()
-	{
-		var order = new List<string>();
-		try
-		{
-			var configured = Os.Config?.DefaultCloudOrder;
-			if (configured is not null)
-				foreach (var provider in configured)
-					order.Add((string)provider);
-		}
-		catch { }
-		return order.Count > 0 ? order : FallbackOrder;
-	}
-
-	/// <summary>First configured cloud provider whose root exists, or null when the machine has none.</summary>
-	internal static string? ProviderNameOrNull()
-	{
-		foreach (var provider in ProviderOrder())
-		{
-			string? root = (string?)Os.Config?.Cloud?[provider];
-			if (!string.IsNullOrWhiteSpace(root) && new RaiPath(root).Exists())
-				return provider;
-		}
-		return null;
-	}
-
-	/// <summary>Root path of <see cref="ProviderNameOrNull"/>, or null.</summary>
-	internal static RaiPath? RootOrNull()
-	{
-		var provider = ProviderNameOrNull();
-		return provider is null ? null : new RaiPath((string)Os.Config.Cloud[provider]);
-	}
-
 	internal static RaiPath RequireRoot(params string[] segments)
 	{
-		var root = RootOrNull();
-		if (root is null)
-			Assert.Skip("No configured cloud provider root (Os.Config.Cloud) is available on this machine; " +
+		var provider = Os.TestDataCloud;
+		var root = provider is null ? null : Os.CloudRoot(provider);
+		if (root is null || !root.Exists())
+			Assert.Skip("No configured TestDataCloud root is available on this machine; " +
 				"this CR003 test requires a real configured cloud root and cannot use a local substitute.");
 		var path = root / "RAIkeep" / "oslib-cr003-tests";
 		foreach (var segment in segments)
