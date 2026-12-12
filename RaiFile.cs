@@ -374,6 +374,13 @@ namespace OsLib
 
 		/// <summary>Create a new file exclusively, failing if it already exists.</summary>
 		public Stream OpenNew() => new FileStream(FullName, FileMode.CreateNew, FileAccess.Write, FileShare.None);
+		/// <summary>Creates an immutable file and flushes its bytes before returning. Never replaces an existing path.</summary>
+		public void WriteNewDurable(byte[] bytes)
+		{
+			using var stream = new FileStream(FullName, FileMode.CreateNew, FileAccess.Write, FileShare.None);
+			stream.Write(bytes);
+			stream.Flush(true);
+		}
 		/// <summary>Opens a bounded-memory, seekable read stream without creating anything.</summary>
 		public Stream OpenRead() => new FileStream(FullName, FileMode.Open, FileAccess.Read, FileShare.Read);
 
