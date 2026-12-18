@@ -116,7 +116,7 @@ namespace OsLib
 		private string ext;
 		public string Ext
 		{
-			get => ext;
+			get => ext ?? string.Empty;
 			set => ext = value;
 		}
 		private RaiPath path = null;

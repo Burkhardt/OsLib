@@ -5,6 +5,19 @@ namespace OsLib.Tests
 	public class RaiFileTest
 	{
 		[Fact]
+		public void ExtensionlessFileHasEmptyExtensionEvenAfterClearing()
+		{
+			var file = new RaiFile("/tmp/root/README");
+			Assert.Equal(string.Empty, file.Ext);
+			Assert.Equal(("README", string.Empty), file.NameAndExt);
+			file.Ext = "txt";
+			Assert.Equal("README.txt", file.NameWithExtension);
+			file.Ext = null!;
+			Assert.Equal(string.Empty, file.Ext);
+			Assert.Equal("README", file.NameWithExtension);
+		}
+
+		[Fact]
 		public void RaiFile_NameAndExtension_PropertiesMutateCorrectly()
 		{
 			// Arrange: Start with a clean file object

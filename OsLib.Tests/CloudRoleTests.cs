@@ -31,8 +31,10 @@ public class CloudRoleTests
 	[InlineData("{}", "A",null,null,null)]
 	public void RolesResolveIndependently(string fields, string liveData, string? liveMedia, string? testData, string? testMedia)
 	{
-		var document = JObject.Parse(fields);
-		document["Cloud"] = JObject.Parse("{A:'/a',B:'/b',C:'/c',D:'/d'}");
+		using var input = new System.IO.StringReader(fields);
+		using var reader = new Newtonsoft.Json.JsonTextReader(input) { DateParseHandling = Newtonsoft.Json.DateParseHandling.None };
+		var document = JObject.Load(reader);
+		document["Cloud"] = new JObject { ["A"] = "/a", ["B"] = "/b", ["C"] = "/c", ["D"] = "/d" };
 		document["DefaultCloudOrder"] = new JArray("A");
 		CloudRoles.Validate(document);
 		Assert.Equal(liveData, CloudRoles.LiveData(document));
