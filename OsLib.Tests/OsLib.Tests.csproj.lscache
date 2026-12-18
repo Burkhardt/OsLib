@@ -1,4 +1,4 @@
-version=2.3
+version=2.4
 
 # This file caches language service data to improve the performance of C# Dev Kit.
 # It is not intended for manual editing. It can safely be deleted and will be
@@ -18,20 +18,21 @@ AssemblyName=OsLib.Tests
 BaseIntermediateOutputPath=obj/
 BaseOutputPath=bin/
 DebugSymbols=true
+EnableHotReloadInRuntimeConfigDevFile=true
 HotReloadBrowserToolsEnabled=false
-IntermediateOutputPath=obj/Debug/net10.0/
+IntermediateOutputPath=obj/Debug/net11.0/
 IsTestProject=true
-MaxSupportedLangVersion=14.0
+MaxSupportedLangVersion=15.0
 Optimize=false
 OutputType=Exe
 ProjectAssetsFile=<PATH>obj/project.assets.json
 RootNamespace=OsLib.Tests
-TargetFramework=net10.0
+TargetFramework=net11.0
 TargetFrameworkIdentifier=.NETCoreApp
-TargetFrameworkVersion=v10.0
-TargetPath=<PATH>bin/Debug/net10.0/OsLib.Tests.dll
-TargetRefPath=<PATH>obj/Debug/net10.0/ref/OsLib.Tests.dll
-TemporaryDependencyNodeTargetIdentifier=net10.0
+TargetFrameworkVersion=v11.0
+TargetPath=<PATH>bin/Debug/net11.0/OsLib.Tests.dll
+TargetRefPath=<PATH>obj/Debug/net11.0/ref/OsLib.Tests.dll
+TemporaryDependencyNodeTargetIdentifier=net11.0
 
 [commandLineArguments]
 /noconfig
@@ -41,8 +42,8 @@ TemporaryDependencyNodeTargetIdentifier=net10.0
 /fullpaths
 /nostdlib+
 /errorreport:prompt
-/warn:10
-/define:TRACE;DEBUG;NET;NET10_0;NETCOREAPP;NET5_0_OR_GREATER;NET6_0_OR_GREATER;NET7_0_OR_GREATER;NET8_0_OR_GREATER;NET9_0_OR_GREATER;NET10_0_OR_GREATER;NETCOREAPP1_0_OR_GREATER;NETCOREAPP1_1_OR_GREATER;NETCOREAPP2_0_OR_GREATER;NETCOREAPP2_1_OR_GREATER;NETCOREAPP2_2_OR_GREATER;NETCOREAPP3_0_OR_GREATER;NETCOREAPP3_1_OR_GREATER
+/warn:11
+/define:TRACE;DEBUG;NET;NET11_0;NETCOREAPP;NET5_0_OR_GREATER;NET6_0_OR_GREATER;NET7_0_OR_GREATER;NET8_0_OR_GREATER;NET9_0_OR_GREATER;NET10_0_OR_GREATER;NET11_0_OR_GREATER;NETCOREAPP1_0_OR_GREATER;NETCOREAPP1_1_OR_GREATER;NETCOREAPP2_0_OR_GREATER;NETCOREAPP2_1_OR_GREATER;NETCOREAPP2_2_OR_GREATER;NETCOREAPP3_0_OR_GREATER;NETCOREAPP3_1_OR_GREATER
 /highentropyva+
 /nullable:enable
 /features:"InterceptorsNamespaces=;Microsoft.Extensions.Validation.Generated"
@@ -50,19 +51,19 @@ TemporaryDependencyNodeTargetIdentifier=net10.0
 /debug:portable
 /filealign:512
 /optimize-
-/out:obj/Debug/net10.0/OsLib.Tests.dll
-/refout:obj/Debug/net10.0/refint/OsLib.Tests.dll
+/out:obj/Debug/net11.0/OsLib.Tests.dll
+/refout:obj/Debug/net11.0/refint/OsLib.Tests.dll
 /target:exe
 /warnaserror-
 /utf8output
 /deterministic+
-/langversion:14.0
+/langversion:15.0
 /warnaserror+:NU1605,SYSLIB0011
 
 [sourceFiles]
 <NUGET>/xunit.v3.core.mtp-v1/3.2.2/_content/DefaultRunnerReporters.cs
-obj/Debug/net10.0/
- .NETCoreApp,Version=v10.0.AssemblyAttributes.cs
+obj/Debug/net11.0/
+ .NETCoreApp,Version=v11.0.AssemblyAttributes.cs
  OsLib.Tests.AssemblyInfo.cs
  OsLib.Tests.GlobalUsings.g.cs
  SelfRegisteredExtensions.cs
@@ -97,18 +98,26 @@ UnzipCommandTests.cs
 [frameworkPacks]
 Microsoft.NETCore.App.Ref
 
+[frameworkAnalyzerReferences]
+interceptorsNamespaces=Microsoft.Extensions.Validation.Generated
+frameworkPacks=Microsoft.NETCore.App.Ref
+Microsoft.NETCore.App.Ref/Microsoft.Extensions.Logging.Generators.dll
+Microsoft.NETCore.App.Ref/Microsoft.Extensions.Options.SourceGeneration.dll
+Microsoft.NETCore.App.Ref/Microsoft.Interop.ComInterfaceGenerator.dll
+Microsoft.NETCore.App.Ref/Microsoft.Interop.JavaScript.JSImportGenerator.dll
+Microsoft.NETCore.App.Ref/Microsoft.Interop.LibraryImportGenerator.dll
+Microsoft.NETCore.App.Ref/Microsoft.Interop.SourceGeneration.dll
+Microsoft.NETCore.App.Ref/System.Text.Json.SourceGeneration.dll
+Microsoft.NETCore.App.Ref/System.Text.RegularExpressions.Generator.dll
+
 [metadataReferences]
-../obj/Debug/net10.0/ref/OsLib.dll
+../obj/Debug/net11.0/ref/OsLib.dll
 <NUGET>/
  microsoft.applicationinsights/2.23.0/lib/netstandard2.0/Microsoft.ApplicationInsights.dll
  microsoft.bcl.asyncinterfaces/6.0.0/lib/netstandard2.1/Microsoft.Bcl.AsyncInterfaces.dll
  microsoft.codecoverage/18.0.1/lib/net8.0/Microsoft.VisualStudio.CodeCoverage.Shim.dll
- microsoft.extensions.dependencyinjection.abstractions/8.0.2/lib/net8.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll
  microsoft.extensions.dependencyinjection/8.0.1/lib/net8.0/Microsoft.Extensions.DependencyInjection.dll
- microsoft.extensions.logging.abstractions/8.0.2/lib/net8.0/Microsoft.Extensions.Logging.Abstractions.dll
  microsoft.extensions.logging/8.0.1/lib/net8.0/Microsoft.Extensions.Logging.dll
- microsoft.extensions.options/8.0.2/lib/net8.0/Microsoft.Extensions.Options.dll
- microsoft.extensions.primitives/8.0.0/lib/net8.0/Microsoft.Extensions.Primitives.dll
  microsoft.testing.extensions.telemetry/1.9.1/lib/net9.0/Microsoft.Testing.Extensions.Telemetry.dll
  microsoft.testing.extensions.trxreport.abstractions/1.9.1/lib/net9.0/Microsoft.Testing.Extensions.TrxReport.Abstractions.dll
  microsoft.testing.platform.msbuild/1.9.1/lib/net9.0/Microsoft.Testing.Extensions.MSBuild.dll
@@ -136,8 +145,6 @@ Microsoft.NETCore.App.Ref
  Microsoft.CodeAnalysis.CSharp.NetAnalyzers.dll
  Microsoft.CodeAnalysis.NetAnalyzers.dll
 <NUGET>/
- microsoft.extensions.logging.abstractions/8.0.2/analyzers/dotnet/roslyn4.4/cs/Microsoft.Extensions.Logging.Generators.dll
- microsoft.extensions.options/8.0.2/analyzers/dotnet/roslyn4.4/cs/Microsoft.Extensions.Options.SourceGeneration.dll
  raiguard.analyzer/4.6.7/analyzers/dotnet/cs/RaiGuard.Core.dll
  xunit.analyzers/1.27.0/analyzers/dotnet/cs/
   xunit.analyzers.dll
@@ -147,7 +154,7 @@ Microsoft.NETCore.App.Ref
 Microsoft.NET.Sdk/analyzers
 
 [analyzerConfigFiles]
-obj/Debug/net10.0/OsLib.Tests.GeneratedMSBuildEditorConfig.editorconfig
+obj/Debug/net11.0/OsLib.Tests.GeneratedMSBuildEditorConfig.editorconfig
 
 [projectReferences]
 ../OsLib.csproj
